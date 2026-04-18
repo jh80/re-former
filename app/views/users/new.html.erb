@@ -10,12 +10,31 @@
 <%#    <input type="submit" name="commit" value="Create User">
 </form> %>
 
-<%= form_tag("/users", method: "post") do %>
-    <%= label_tag("username", "Username:") %>
-    <%= text_field_tag("username") %>
-    <%= label_tag("email", "Email:") %>
-    <%= email_field_tag("email")%>
-    <%= label_tag("password", "Password:") %>
-    <%= password_field_tag("password")%>
-    <%= submit_tag("Create User")%>
+<%#<%= form_tag("/users", method: "post") do %>
+<%#    <%= label_tag("username", "Username:") %>
+<%#    <%= text_field_tag("username") %>
+<%#    <%= label_tag("email", "Email:") %>
+<%#    <%= email_field_tag("email")%>
+<%#    <%= label_tag("password", "Password:") %>
+<%#    <%= password_field_tag("password")%>
+<%#    <%= submit_tag("Create User")%>
+<%#<% end %>
+
+<%= form_with model: @user do |form| %>
+    <div class="input_unit">
+        <%= form.label :username,
+                       value: "Pick a username"%>
+        <%= form.text_field :username,
+                            value: @user.username || "Bucket Girl" %>
+    </div>
+    <div class="input_unit">
+        <%= form.label :email %>
+        <%= form.email_field :email,
+                             placeholder: 'example@example.com' %>
+    </div>
+    <div class="input_unit">
+        <%= form.label :password %>
+        <%= form.password_field :password %>
+    </div>
+    <%= form.submit %>
 <% end %>
