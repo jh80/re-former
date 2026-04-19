@@ -1,0 +1,25 @@
+<h1>Edit Info</h1>
+<%= form_with model: @user do |form| %>
+    <div class="errors">
+        <% for error_mes in @user.errors.full_messages do %>
+        <p> <%= error_mes %> </p> 
+        <% end %>
+    </div>
+    <div class="input_unit">
+        <%= form.label :username,
+                        value: "Pick a username"%>
+        <%= form.text_field :username,
+                            value: @user.username || "Bucket Girl" %>
+    </div>
+
+    <div class="input_unit">
+        <%= form.label :email %>
+        <%= form.email_field :email,
+                             placeholder: 'example@example.com' %>
+    </div>
+    <div class="input_unit">
+        <%= form.label :password %>
+        <%= form.password_field :password %>
+    </div>
+    <%= form.submit %>
+<% end %>

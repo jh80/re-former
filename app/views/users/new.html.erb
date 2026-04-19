@@ -21,6 +21,11 @@
 <%#<% end %>
 
 <%= form_with model: @user do |form| %>
+    <div class="errors">
+        <% for error_mes in @user.errors.full_messages do %>
+        <p> <%= error_mes %> </p> 
+        <% end %>
+    </div>
     <div class="input_unit">
         <%= form.label :username,
                        value: "Pick a username"%>
